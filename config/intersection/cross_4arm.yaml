@@ -1,0 +1,98 @@
+# 标准十字路口，四相位，机非分型（机动车与非机动车车道组分开）
+name: cross_4arm
+type: cross
+min_green_time: 5
+yellow_time: 3
+
+approaches:
+  - id: N
+    name: 北
+    motor_lanes: 2
+    non_motor_lanes: 1
+  - id: S
+    name: 南
+    motor_lanes: 2
+    non_motor_lanes: 1
+  - id: E
+    name: 东
+    motor_lanes: 2
+    non_motor_lanes: 1
+  - id: W
+    name: 西
+    motor_lanes: 2
+    non_motor_lanes: 1
+
+lane_groups:
+  - id: N_through_motor
+    approach_id: N
+    movement: through
+    vehicle_type: motor
+  - id: N_left_motor
+    approach_id: N
+    movement: left
+    vehicle_type: motor
+  - id: N_through_nm
+    approach_id: N
+    movement: through
+    vehicle_type: non_motor
+  - id: S_through_motor
+    approach_id: S
+    movement: through
+    vehicle_type: motor
+  - id: S_left_motor
+    approach_id: S
+    movement: left
+    vehicle_type: motor
+  - id: S_through_nm
+    approach_id: S
+    movement: through
+    vehicle_type: non_motor
+  - id: E_through_motor
+    approach_id: E
+    movement: through
+    vehicle_type: motor
+  - id: E_left_motor
+    approach_id: E
+    movement: left
+    vehicle_type: motor
+  - id: E_through_nm
+    approach_id: E
+    movement: through
+    vehicle_type: non_motor
+  - id: W_through_motor
+    approach_id: W
+    movement: through
+    vehicle_type: motor
+  - id: W_left_motor
+    approach_id: W
+    movement: left
+    vehicle_type: motor
+  - id: W_through_nm
+    approach_id: W
+    movement: through
+    vehicle_type: non_motor
+
+phases:
+  - id: 0
+    name: 东西直行
+    lane_group_ids: [E_through_motor, W_through_motor, E_through_nm, W_through_nm]
+    min_green: 5
+  - id: 1
+    name: 东西左转
+    lane_group_ids: [E_left_motor, W_left_motor]
+    min_green: 5
+  - id: 2
+    name: 南北直行
+    lane_group_ids: [N_through_motor, S_through_motor, N_through_nm, S_through_nm]
+    min_green: 5
+  - id: 3
+    name: 南北左转
+    lane_group_ids: [N_left_motor, S_left_motor]
+    min_green: 5
+
+simulation:
+  arrival_rates: null
+  # 速率单位：per_step(每个step的期望) 或 per_second(每秒的期望，推荐)
+  rate_unit: per_second
+  saturation_flow_motor: 0.5
+  saturation_flow_non_motor: 0.6

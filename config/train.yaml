@@ -1,0 +1,52 @@
+# 训练与奖励配置
+intersection: intersection/cross_4arm.yaml
+
+# 性能档位：auto=自动检测, low=省电/低配, medium=平衡, high=高性能。避免 CPU/GPU 占满。
+resource:
+  mode: auto
+
+training:
+  total_steps: 100000
+  # 稍微降低学习率通常更稳（尤其是奖励噪声大/数据集注入时）
+  learning_rate: 0.0003
+  gamma: 0.99
+  batch_size: 128
+  buffer_size: 100000
+  # target 更新太频繁会让目标值抖动；适当拉长更稳定
+  target_update_freq: 500
+  # 训练稳定性增强（推荐默认打开）
+  double_dqn: true
+  grad_clip_norm: 10.0
+  # 若希望更平滑，可使用软更新（例如 0.01）；为 null 时使用 hard update + target_update_freq
+  tau: null
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  # 总步数 10 万时，2 万步就衰减完探索通常偏快；拉长到 8 万更稳
+  epsilon_decay_steps: 80000
+  seed: 42
+
+network:
+  hidden_dims: [128, 128]
+
+reward:
+  weight_delay_motor: 1.0
+  weight_delay_non_motor: 1.0
+  weight_queue_motor: 0.5
+  weight_queue_non_motor: 0.5
+  phase_switch_penalty: 0.1
+
+step_seconds: 5
+arrival_rate_per_lane_group: 0.15
+
+# 使用 data/ 目录下数据集训练：填写 path 后，仿真将按步注入 CSV 中的到达量，替代泊松随机
+data:
+  path: data/traffic.csv   # 已自动从 BIT-Vehicle 数据集转换生成
+  episode_column: episode
+  step_column: step
+  max_steps_per_episode: null  # 单条 episode 最大步数，null 表示不截断
+
+output:
+  checkpoint_dir: checkpoints
+  log_interval: 500
+  eval_interval: 5000
+  save_interval: 10000

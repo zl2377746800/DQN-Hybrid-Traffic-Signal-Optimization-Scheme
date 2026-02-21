@@ -1,0 +1,4 @@
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Requirement already satisfied: customtkinter in d:\program files\python313\lib\site-packages (5.2.2)
+Requirement already satisfied: darkdetect in d:\program files\python313\lib\site-packages (from customtkinter) (0.8.0)
+Requirement already satisfied: packaging in d:\program files\python313\lib\site-packages (from customtkinter) (24.2)

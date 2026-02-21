@@ -1,0 +1,9 @@
+episode,step,N_through_motor,N_left_motor,N_through_nm,S_through_motor,S_left_motor,S_through_nm,E_through_motor,E_left_motor,E_through_nm,W_through_motor,W_left_motor,W_through_nm
+0,0,2,0,1,1,0,1,2,0,0,1,0,1
+0,1,1,1,0,2,0,1,1,0,1,2,0,0
+0,2,2,0,1,1,1,0,0,1,1,1,0,1
+0,3,0,1,1,2,0,1,2,0,0,1,1,0
+0,4,1,0,0,1,0,1,1,1,1,2,0,1
+1,0,1,0,1,1,1,0,2,0,1,0,1,0
+1,1,2,1,0,0,0,1,1,0,0,2,0,1
+1,2,0,0,1,2,1,0,1,1,0,1,0,1

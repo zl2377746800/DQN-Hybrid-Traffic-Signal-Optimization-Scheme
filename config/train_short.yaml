@@ -1,0 +1,44 @@
+# 短时训练用于验证流程
+intersection: intersection/cross_4arm.yaml
+
+# 性能档位：auto=自动检测, low=省电/低配, medium=平衡, high=高性能。
+resource:
+  mode: auto
+
+training:
+  total_steps: 500
+  learning_rate: 0.0005
+  gamma: 0.99
+  batch_size: 32
+  buffer_size: 5000
+  target_update_freq: 50
+  double_dqn: true
+  grad_clip_norm: 10.0
+  tau: null
+  epsilon_start: 1.0
+  epsilon_end: 0.1
+  epsilon_decay_steps: 400
+  seed: 42
+network:
+  hidden_dims: [64, 64]
+reward:
+  weight_delay_motor: 1.0
+  weight_delay_non_motor: 1.0
+  weight_queue_motor: 0.5
+  weight_queue_non_motor: 0.5
+  phase_switch_penalty: 0.1
+step_seconds: 5
+arrival_rate_per_lane_group: 0.15
+
+# 短训默认不用 data/ 数据集（避免数据格式/全0影响流程验证）
+data:
+  path: ""
+  episode_column: episode
+  step_column: step
+  max_steps_per_episode: null
+
+output:
+  checkpoint_dir: checkpoints
+  log_interval: 200
+  eval_interval: 500
+  save_interval: 500
